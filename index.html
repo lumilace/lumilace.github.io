@@ -3,530 +3,1315 @@
 <head>
     <meta name="yandex-verification" content="1652a894b25b6166" />
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ЛюмиЛейс — Винтажное платье из хлопка</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ЛюмиЛейс — Платья, в которых хочется кружиться</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --bg: #f8fbfe;
-            --text: #2c3e50;
-            --accent: #7fb3d5;
-            --accent-hover: #629bc0;
-            --white: #ffffff;
-            --light-blue: #eef5f9;
-            --hero-bg: #e0eaf0;
-            --btn-shadow: rgba(127, 179, 213, 0.4);
+            --bg-main: #FAF7F2;
+            --bg-gradient: radial-gradient(circle at 85% 10%, rgba(108, 160, 194, 0.14), transparent 45%),
+                           radial-gradient(circle at 12% 68%, rgba(229, 220, 210, 0.58), transparent 52%),
+                           #FAF7F2;
+            --bg-dark: #23201E;
+            --surface: #FFFFFF;
+            --ink: #23201E;
+            --ink-soft: #665E57;
+            --line: #E5DCD2;
+            
+            --accent: #5C8FB0;
+            --accent-hover: #4A7A99;
+            --accent-bg: #EAF2F7;
+            --accent-glow: rgba(92, 143, 176, 0.25);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Оранжевая тема */
         body.orange-theme {
-            --bg: #fffaf5;
-            --accent: #ff8c42;
-            --accent-hover: #e67e22;
-            --light-blue: #fff2e6;
-            --hero-bg: #ffe9d6;
-            --btn-shadow: rgba(255, 140, 66, 0.4);
+            --bg-gradient: radial-gradient(circle at 85% 10%, rgba(214, 113, 62, 0.15), transparent 45%),
+                           radial-gradient(circle at 12% 68%, rgba(245, 226, 212, 0.62), transparent 52%),
+                           #FAF7F2;
+            --accent: #D6713E;
+            --accent-hover: #BA5C2E;
+            --accent-bg: #FCEFE7;
+            --accent-glow: rgba(214, 113, 62, 0.25);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.3s ease; }
-        h1, h2, h3 { font-family: 'Playfair Display', serif; }
-
-        /* ПЕРЕКЛЮЧАТЕЛЬ СТРАНИЦ */
-        .page-switcher {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 100;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            padding: 8px;
-            border-radius: 50px;
-            display: flex;
-            gap: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .switch-btn {
-            padding: 10px 25px;
-            border-radius: 25px;
-            background: transparent;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-        }
-
-        /* Стили для синей кнопки (всегда голубая) */
-        .switch-btn:nth-child(1) {
-            border: 2px solid #7fb3d5;
-            color: #7fb3d5;
-        }
-        .switch-btn:nth-child(1).active {
-            background: #7fb3d5;
-            color: white;
-        }
-
-        /* Стили для оранжевой кнопки (всегда оранжевая) */
-        .switch-btn:nth-child(2) {
-            border: 2px solid #ff8c42;
-            color: #ff8c42;
-        }
-        .switch-btn:nth-child(2).active {
-            background: #ff8c42;
-            color: white;
-        }
-
-        /* HERO SECTION */
-        .hero-container {
-            background: var(--hero-bg);
-            padding: 60px 5%;
-            transition: background 0.3s ease;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
         
-        .hero {
-            max-width: 1200px;
-            margin: 0 auto;
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--ink);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.4s ease;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        /* ИНДИКАТОР ПРОГРЕССА */
+        .progress-track {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            z-index: 200;
+            background: transparent;
+            pointer-events: none;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 100%;
+            transform: scaleX(0);
+            transform-origin: left center;
+            background: var(--accent);
+            transition: background 0.3s ease;
+            will-change: transform;
+        }
+
+        /* ШАПКА */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 150;
+            padding: 14px 5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 50px;
-            min-height: 70vh;
+            gap: 10px;
+            transition: background-color 0.25s ease, padding 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        header.scrolled {
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            padding: 10px 5%;
+            box-shadow: 0 6px 20px rgba(35, 32, 30, 0.04);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.25s ease;
+            white-space: nowrap;
+        }
+        header.scrolled .logo { color: var(--ink); }
+
+        .header-switch {
+            display: flex;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(10px);
+            padding: 3px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        header.scrolled .header-switch {
+            background: var(--surface);
+            border-color: var(--line);
+        }
+
+        .h-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 40px;
+            border: none;
+            background: transparent;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+        header.scrolled .h-btn { color: var(--ink-soft); }
+        .h-btn.active {
+            background: #FFFFFF;
+            color: var(--ink);
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        header.scrolled .h-btn.active {
+            background: var(--accent-bg);
+            color: var(--ink);
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+        .dot-blue { background: #6CA0C2; }
+        .dot-orange { background: #DE7B47; }
+
+        /* 1. HERO */
+        .hero {
+            position: relative;
+            min-height: 92svh;
+            display: flex;
+            align-items: flex-end;
+            padding: 110px 5% 80px;
+            overflow: hidden;
+            background: #1C1A18;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: -4%;
+            width: 108%;
+            height: 108%;
+            object-fit: cover;
+            object-position: center 20%;
+            opacity: 0.9;
+            transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.02);
+            transition: opacity 0.3s ease;
+            will-change: transform;
+        }
+        .hero-bg.fading { opacity: 0.35; }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(24,20,18,0.9) 0%, rgba(24,20,18,0.32) 52%, rgba(24,20,18,0.38) 100%);
         }
 
         .hero-content {
-            flex: 1;
-            max-width: 550px;
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            color: #FFFFFF;
+            transition: opacity 0.28s ease, transform 0.32s var(--ease-out);
         }
+        .hero-content.swap { opacity: 0.4; transform: translate3d(0, 6px, 0); }
 
-        .hero h1 { 
-            font-size: 48px; 
-            margin-bottom: 20px; 
-            color: var(--text); 
-            line-height: 1.2;
-        }
-        
-        .hero p { 
-            font-size: 20px; 
-            margin-bottom: 35px; 
-            color: #4a5d6e; 
-        }
-
-        .hero-image {
-            flex: 1;
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 450px;
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
             border-radius: 30px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-            object-fit: cover;
-            cursor: pointer;
+            margin-bottom: 16px;
         }
 
-        /* ОСНОВНОЙ КОНТЕНТ */
-        .container { max-width: 1200px; margin: 0 auto; padding: 80px 5%; }
-        .main-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start; }
-
-        /* ГАЛЕРЕЯ */
-        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        .gallery img { 
-            width: 100%; 
-            border-radius: 20px; 
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
-            transition: transform 0.3s ease, box-shadow 0.3s ease; 
-            cursor: pointer;
-            aspect-ratio: 3/4;
-            object-fit: cover;
-        }
-        .gallery img:hover { 
-            transform: translateY(-5px); 
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+        .hero h1 {
+            font-size: clamp(40px, 6.5vw, 74px);
+            line-height: 1.03;
+            margin-bottom: 18px;
+            font-weight: 500;
         }
 
-        /* ОПИСАНИЕ */
-        .info-panel { 
-            background: var(--white); 
-            padding: 40px; 
-            border-radius: 30px; 
-            position: sticky; 
-            top: 100px; 
-            box-shadow: 0 15px 40px rgba(0,0,0,0.04); 
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 400;
+            opacity: 0.94;
         }
 
-        .description-text { margin-bottom: 35px; font-size: 16px; color: #555; }
-        
-        .specs-group { margin-bottom: 30px; }
-        .specs-group h3 { 
-            font-size: 20px; 
-            margin-bottom: 15px; 
-            border-bottom: 2px solid var(--accent); 
-            display: inline-block; 
-            padding-bottom: 5px;
-            transition: border-color 0.3s ease;
+        .hero-lead {
+            font-size: clamp(15px, 2vw, 18px);
+            opacity: 0.92;
+            max-width: 530px;
+            margin-bottom: 28px;
+            font-weight: 300;
         }
-        
-        .spec-item { 
-            display: flex; 
-            justify-content: space-between; 
-            padding: 10px 0; 
-            border-bottom: 1px solid var(--light-blue); 
-            font-size: 15px; 
-        }
-        .spec-item span:first-child { color: #7f8c8d; }
-        .spec-item span:last-child { font-weight: 600; text-align: right; color: var(--text); }
 
-        .btn-buy {
-            display: block;
-            background: var(--accent);
-            color: white;
-            text-align: center;
-            padding: 20px;
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-glass {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 28px;
             border-radius: 50px;
-            font-weight: 700;
+            background: #FFFFFF;
+            color: var(--ink);
             text-decoration: none;
-            font-size: 18px;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px var(--btn-shadow);
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease;
         }
-        .btn-buy:hover { 
-            transform: translateY(-3px); 
-            box-shadow: 0 15px 30px var(--btn-shadow); 
-            background: var(--accent-hover);
+        .btn-glass:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.55);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.22s ease;
+        }
+        .btn-outline-light:hover { background: rgba(255,255,255,0.14); }
+
+        .scroll-hint {
+            position: absolute;
+            right: 5%;
+            bottom: 36px;
+            z-index: 2;
+            color: rgba(255,255,255,0.75);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            writing-mode: vertical-rl;
+            animation: bounceY 2.2s infinite;
         }
 
-        .highlight-box {
-            background: var(--light-blue); 
-            padding: 20px; 
+        @keyframes bounceY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* РАЗДЕЛИТЕЛИ МЕЖДУ БЛОКАМИ */
+        .section-transition {
+            position: relative;
+            height: 50px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .section-transition svg { width: 100%; height: 100%; display: block; }
+        .to-dark path { fill: var(--bg-dark); }
+        .from-dark { background: var(--bg-dark); }
+        .from-dark path { fill: var(--bg-main); }
+
+        .section {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 76px 5%;
+            position: relative;
+        }
+
+        /* ЛЕГКИЕ ОБРАТИМЫЕ ПЕРЕХОДЫ БЕЗ РЫВКОВ */
+        .stage-block {
+            opacity: 0.18;
+            transform: translate3d(0, 22px, 0) scale(0.99);
+            transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+        }
+        .stage-block.active-in {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        .stage-block.exit-up {
+            opacity: 0.25;
+            transform: translate3d(0, -18px, 0) scale(0.99);
+        }
+
+        .kicker {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4.5vw, 46px);
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+
+        /* 2. МАНИФЕСТ */
+        .manifesto {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 72px 5% 48px;
+        }
+        .manifesto p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(23px, 3.2vw, 34px);
+            line-height: 1.38;
+            color: var(--ink);
+            font-style: italic;
+        }
+        .manifesto span {
+            display: block;
+            margin-top: 18px;
+            font-family: 'Inter', sans-serif;
+            font-style: normal;
+            font-size: 12px;
+            color: var(--ink-soft);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* 3. ДВА ХАРАКТЕРА */
+        .mood-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .mood-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s var(--ease-out);
+            box-shadow: 0 12px 30px rgba(35, 32, 30, 0.06);
+        }
+        .mood-card.active {
+            border-color: var(--accent);
+            box-shadow: 0 18px 36px var(--accent-glow);
+            transform: translateY(-3px);
+        }
+        .mood-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s var(--ease-out);
+        }
+        .mood-card:hover img { transform: scale(1.03); }
+
+        .mood-caption {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 26px 22px 22px;
+            background: linear-gradient(to top, rgba(24,20,18,0.88), transparent);
+            color: #FFFFFF;
+        }
+        .mood-caption h3 { font-size: 27px; margin-bottom: 4px; }
+        .mood-caption p { font-size: 13.5px; opacity: 0.92; }
+        .mood-tag {
+            position: absolute;
+            top: 16px; left: 16px;
+            background: rgba(255,255,255,0.94);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 12px;
+            border-radius: 30px;
+        }
+
+        /* 4. ТЕМНЫЙ ЛУКБУК */
+        .lookbook-wrap {
+            background: var(--bg-dark);
+            color: #FFFFFF;
+            padding: 60px 0 68px;
+            position: relative;
+        }
+        .lookbook-head {
+            max-width: 1180px;
+            margin: 0 auto 32px;
+            padding: 0 5%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .lookbook-head .section-title { color: #FFFFFF; margin-bottom: 0; }
+        .lookbook-head p { color: rgba(255,255,255,0.72); font-size: 14px; }
+
+        .lookbook-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .lookbook-grid.switching img { opacity: 0.4; }
+        .lookbook-grid img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 16px;
+            cursor: zoom-in;
+            transition: transform 0.3s var(--ease-out), opacity 0.25s ease;
+        }
+        .lookbook-grid img:hover { transform: translateY(-4px); opacity: 0.96; }
+
+        /* 5. АНАТОМИЯ КОМФОРТА */
+        .anatomy-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 32px;
+        }
+        .anatomy-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 20px;
-            margin-top: 20px;
-            transition: background 0.3s ease;
+            padding: 24px 20px;
+            transition: transform 0.28s var(--ease-out), border-color 0.25s ease;
+        }
+        .anatomy-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+        .anatomy-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 12px;
+            display: block;
+            transition: color 0.3s ease;
+        }
+        .anatomy-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .anatomy-card p {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            line-height: 1.55;
         }
 
-        /* LIGHTBOX СТИЛИ */
+        /* 6. ИНТЕРАКТИВНЫЙ ПОДБОР РАЗМЕРА */
+        .sizer-section {
+            background: var(--accent-bg);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 52px 5%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 44px;
+            align-items: center;
+            transition: background-color 0.35s ease;
+        }
+        .slider-box { margin: 24px 0 14px; }
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+        .slider-val {
+            font-family: 'Inter', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            line-height: 1;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: rgba(35, 32, 30, 0.14);
+            outline: none;
+            touch-action: pan-y;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+        }
+
+        .size-result-card {
+            background: var(--surface);
+            border-radius: 22px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 14px 32px rgba(35, 32, 30, 0.05);
+        }
+        .size-result-badge {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-soft);
+        }
+        .size-result-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 58px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            color: var(--accent);
+            line-height: 1.08;
+            margin: 8px 0 4px;
+            transition: color 0.25s ease, transform 0.18s var(--ease-out);
+        }
+        .size-scale {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 12px 0 14px;
+        }
+        .size-pill {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            background: var(--bg-main);
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .size-pill.active {
+            background: var(--accent);
+            color: #FFFFFF;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+        .size-result-note {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            margin-bottom: 16px;
+        }
+        .model-mini {
+            font-size: 12px;
+            color: var(--ink-soft);
+            padding-top: 12px;
+            border-top: 1px dashed var(--line);
+        }
+
+        /* 7. FAQ */
+        .faq-list {
+            max-width: 780px;
+            margin: 28px auto 0;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+        .faq-q {
+            width: 100%;
+            background: transparent;
+            border: none;
+            text-align: left;
+            padding: 18px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 15.5px;
+            font-weight: 500;
+            color: var(--ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+        }
+        .faq-q span { font-size: 22px; color: var(--accent); transition: transform 0.25s ease; flex-shrink: 0; }
+        .faq-item.open .faq-q span { transform: rotate(45deg); }
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.32s ease;
+            font-size: 14px;
+            color: var(--ink-soft);
+        }
+        .faq-a-inner { padding-bottom: 18px; }
+
+        /* 8. ФИНАЛЬНОЕ ПРЕДЛОЖЕНИЕ */
+        .final-cta {
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 58px 5%;
+            max-width: 960px;
+            margin: 0 auto 80px;
+            box-shadow: 0 20px 48px rgba(35,32,30,0.05);
+        }
+        .final-price {
+            font-size: 38px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            margin: 12px 0 6px;
+        }
+        .final-sub {
+            font-size: 14px;
+            color: var(--ink-soft);
+            margin-bottom: 26px;
+        }
+        .btn-accent {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 17px 38px;
+            border-radius: 50px;
+            background: var(--accent);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 15.5px;
+            font-weight: 600;
+            box-shadow: 0 12px 24px var(--accent-glow);
+            transition: transform 0.22s var(--ease-out), background-color 0.2s ease;
+        }
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ЛИПКАЯ НИЖНЯЯ ПАНЕЛЬ НА ТЕЛЕФОНЕ */
+        .sticky-bar {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 120;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--line);
+            padding: 10px 4% calc(10px + env(safe-area-inset-bottom));
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 -8px 24px rgba(0,0,0,0.07);
+        }
+        .sticky-bar .price { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+        .sticky-bar .meta { font-size: 11px; color: var(--ink-soft); }
+        .sticky-bar .btn-accent { padding: 12px 20px; font-size: 14px; white-space: nowrap; }
+
+        /* СВАЙП-ЛАЙТБОКС БЕЗ РЫВКОВ */
         .lightbox {
             display: none;
             position: fixed;
             z-index: 1000;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.95);
+            inset: 0;
+            background: rgba(18,16,15,0.96);
             justify-content: center;
             align-items: center;
+            overflow: hidden;
             user-select: none;
-            touch-action: none;
         }
-        .lightbox-content {
+        .lb-stage {
             position: relative;
             width: 100%;
             height: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
+            touch-action: none;
         }
-        .lightbox-img {
-            max-height: 90vh;
-            max-width: 95vw;
+        .lb-stage img {
+            max-height: 82vh;
+            max-width: 92vw;
             object-fit: contain;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 12px;
+            will-change: transform, opacity;
+            box-shadow: 0 20px 48px rgba(0,0,0,0.45);
         }
-        .close-lb {
+        .lb-counter {
             position: absolute;
-            top: 20px; right: 25px;
-            color: white; font-size: 40px;
-            cursor: pointer; z-index: 1010;
+            top: 24px;
+            left: 24px;
+            color: rgba(255,255,255,0.82);
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.08em;
+            z-index: 1010;
         }
-        .nav-btn {
+        .lb-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            color: #fff;
+            font-size: 38px;
+            cursor: pointer;
+            padding: 4px 10px;
+            z-index: 1010;
+        }
+        .lb-nav {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            color: white;
-            font-size: 50px;
-            padding: 20px;
+            color: #fff;
+            font-size: 38px;
+            padding: 16px;
             cursor: pointer;
+            opacity: 0.78;
             z-index: 1010;
-            transition: opacity 0.3s;
         }
-        .prev-lb { left: 10px; }
-        .next-lb { right: 10px; }
-
-        footer { text-align: center; padding: 40px; color: #95a5a6; font-size: 14px; }
-
-        /* МОБИЛЬНАЯ АДАПТАЦИЯ */
-        @media (max-width: 992px) {
-            .hero { flex-direction: column-reverse; text-align: center; gap: 30px; padding: 20px 0; }
-            .hero-content { max-width: 100%; }
-            .hero-image { justify-content: center; }
-            .hero h1 { font-size: 36px; }
-            
-            .main-grid { grid-template-columns: 1fr; gap: 40px; }
-            .gallery { order: 2; grid-template-columns: repeat(2, 1fr); }
-            .info-panel { order: 1; position: static; padding: 30px; }
+        .lb-nav:hover { opacity: 1; }
+        .lb-prev { left: 10px; }
+        .lb-next { right: 10px; }
+        .lb-dots {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 1010;
+        }
+        .lb-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            transition: width 0.22s ease, background-color 0.22s ease;
+        }
+        .lb-dot.active {
+            width: 22px;
+            border-radius: 10px;
+            background: #FFFFFF;
         }
 
-        @media (max-width: 576px) {
-            .hero h1 { font-size: 30px; }
-            .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .nav-btn { display: none; }
+        footer {
+            text-align: center;
+            padding: 36px 5% 56px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        /* АДАПТИВ */
+        @media (max-width: 960px) {
+            .anatomy-grid { grid-template-columns: repeat(2, 1fr); }
+            .sizer-section { grid-template-columns: 1fr; padding: 36px 5%; gap: 24px; }
+            .lookbook-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        }
+        @media (max-width: 640px) {
+            .logo { font-size: 22px; }
+            .h-btn { padding: 5px 10px; font-size: 11.5px; gap: 5px; }
+            .hero { min-height: 86svh; padding: 96px 5% 52px; }
+            .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+            .btn-glass, .btn-outline-light { width: 100%; padding: 14px 20px; }
+            .scroll-hint { display: none; }
+            .manifesto { padding: 56px 5% 36px; }
+            .mood-grid { grid-template-columns: 1fr; gap: 16px; }
+            .mood-card { aspect-ratio: 3 / 3.6; border-radius: 20px; }
+            .mood-caption { padding: 20px 18px 18px; }
+            .mood-caption h3 { font-size: 24px; }
+            .anatomy-grid { grid-template-columns: 1fr; gap: 12px; }
+            .anatomy-card { padding: 20px 18px; border-radius: 16px; }
+            .sizer-section { border-radius: 22px; padding: 28px 20px; }
+            .size-result-num { font-size: 52px; }
+            .section { padding: 52px 5%; }
+            .section-transition { height: 40px; }
+            .lookbook-wrap { padding: 48px 0 56px; }
+            .lookbook-grid { gap: 10px; }
+            .lookbook-grid img { border-radius: 12px; }
+            .final-cta { margin: 0 4% 96px; padding: 40px 20px; border-radius: 24px; }
+            .btn-accent { width: 100%; padding: 16px 24px; }
+            .lb-nav { display: none; }
+            .sticky-bar { display: flex; }
+            footer { padding-bottom: 92px; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="page-switcher">
-        <button class="switch-btn active" onclick="switchPage('blue')">Нежно-голубое</button>
-        <button class="switch-btn" onclick="switchPage('orange')">Сочное оранжевое</button>
-    </nav>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
 
-    <div id="page-blue">
-        <div class="hero-container">
-            <section class="hero">
-                <div class="hero-content">
-                    <h1>Винтажная сказка для Вашей дочки</h1>
-                    <p>100% натуральный хлопок. Идеальная посадка и нежный цветочный принт от бренда «ЛюмиЛейс».</p>
-                    <a href="https://www.wildberries.ru/seller/250067889" target="_blank" class="btn-buy">Купить на Wildberries</a>
-                </div>
-                <div class="hero-image">
-                    <img src="1.webp" alt="Платье ЛюмиЛейс на девочке" class="clickable-img">
-                </div>
-            </section>
+    <header id="siteHeader">
+        <a href="#top" class="logo">ЛюмиЛейс</a>
+        <div class="header-switch">
+            <button class="h-btn active" onclick="setTheme('blue')"><span class="dot dot-blue"></span> Голубое</button>
+            <button class="h-btn" onclick="setTheme('orange')"><span class="dot dot-orange"></span> Оранжевое</button>
         </div>
+    </header>
 
-        <div class="container">
-            <div class="main-grid">
-                <div class="gallery">
-                    <img src="4.webp" alt="Детали платья" class="clickable-img">
-                    <img src="5.webp" alt="Спинка платья" class="clickable-img">
-                    <img src="2.webp" alt="Вид спереди" class="clickable-img">
-                    <img src="3.webp" alt="Вид сбоку" class="clickable-img">
-                    <img src="6.webp" alt="Платье в движении" class="clickable-img">
-                    <img src="7.webp" alt="Общий образ" class="clickable-img">
+    <!-- 1. HERO -->
+    <section class="hero" id="top">
+        <img id="heroImg" class="hero-bg" src="1.webp" alt="Винтажное платье ЛюмиЛейс">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" id="heroContent">
+            <span class="hero-eyebrow" id="heroEyebrow">Винтажная коллекция • 100% хлопок-сатин</span>
+            <h1 id="heroTitle">Платье, в котором<br>хочется <em>кружиться</em></h1>
+            <p class="hero-lead" id="heroLead">Без колючей синтетики, жестких корсетов и слез на празднике. Только мягкий дышащий хлопок, нежные воланы и та самая посадка для самых теплых семейных фото.</p>
+            <div class="hero-actions">
+                <a href="#moods" class="btn-glass">Выбрать свой оттенок ↓</a>
+                <a href="#sizer" class="btn-outline-light">Подобрать размер</a>
+            </div>
+        </div>
+        <div class="scroll-hint">Листайте вниз</div>
+    </section>
+
+    <!-- 2. МАНИФЕСТ -->
+    <section class="manifesto stage-block">
+        <p>«Дети вырастают слишком быстро. Но остаются фотографии, где она в этом самом платье — смеется, бежит босиком по траве и чувствует себя настоящей принцессой из доброй сказки».</p>
+        <span>Философия бренда ЛюмиЛейс</span>
+    </section>
+
+    <!-- 3. ДВА ХАРАКТЕРА -->
+    <section class="section stage-block" id="moods">
+        <span class="kicker">Шаг 1 • Выберите настроение</span>
+        <h2 class="section-title">Одно платье — два характера</h2>
+        <p style="color: var(--ink-soft); max-width: 560px;">Нажмите на карточку, чтобы переключить оттенки, галерею и акценты под выбранный цвет.</p>
+
+        <div class="mood-grid">
+            <div class="mood-card active" id="cardBlue" onclick="setTheme('blue')">
+                <img src="2.webp" alt="Нежно-голубое платье ЛюмиЛейс">
+                <span class="mood-tag">Нежный выбор</span>
+                <div class="mood-caption">
+                    <h3>Нежно-голубой</h3>
+                    <p>Воздушный, как утреннее небо. Идеально для фотосессий и праздников.</p>
                 </div>
-
-                <div class="info-panel">
-                    <div class="description-text">
-                        <p>Представляем Вашему вниманию платье хлопковое винтажное с воланом от <strong>«ЛюмиЛейс»</strong>. Классический высокий воротник-стойка с изящным бантиком и декоративные пуговки придают образу особое очарование. Пышная юбка из хлопкового сатина дарит полную свободу движений для Вашей юной модницы.</p>
-                    </div>
-
-                    <div class="specs-group">
-                        <h3>Основная информация</h3>
-                        <div class="spec-item"><span>Состав</span><span>хлопок 100%</span></div>
-                        <div class="spec-item"><span>Цвет</span><span>голубой; нежно-голубой</span></div>
-                        <div class="spec-item"><span>Размерный ряд</span><span>98 - 122</span></div>
-                        <div class="spec-item"><span>Фактура</span><span>сатин</span></div>
-                        <div class="spec-item"><span>Страна</span><span>Россия / СНГ</span></div>
-                    </div>
-
-                    <div class="specs-group">
-                        <h3>Дополнительные детали</h3>
-                        <div class="spec-item"><span>Застежка</span><span>молния на спинке</span></div>
-                        <div class="spec-item"><span>Особенности</span><span>воланы, рюши, рукав на резинке</span></div>
-                        <div class="spec-item"><span>Покрой</span><span>отрезное по талии</span></div>
-                        <div class="spec-item"><span>Уход</span><span>бережная стирка 30°C</span></div>
-                    </div>
-
-                    <div class="specs-group highlight-box">
-                        <h3>На модели (как на фото)</h3>
-                        <div class="spec-item"><span>Рост модели</span><span>116 см</span></div>
-                        <div class="spec-item"><span>Размер на фото</span><span>122</span></div>
-                        <div class="spec-item"><span>Параметры</span><span>59-55-64 (ОГ-ОТ-ОБ)</span></div>
-                    </div>
-
-                    <a href="https://www.wildberries.ru/seller/250067889" target="_blank" class="btn-buy" style="margin-top: 30px;">Купить на Wildberries</a>
+            </div>
+            <div class="mood-card" id="cardOrange" onclick="setTheme('orange')">
+                <img src="8.webp" alt="Сочное оранжевое платье ЛюмиЛейс">
+                <span class="mood-tag">Яркий акцент</span>
+                <div class="mood-caption">
+                    <h3>Сочный оранжевый</h3>
+                    <p>Теплый, как летний закат. Притягивает взгляды и невероятно идет к улыбке.</p>
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- ПЕРЕХОД В ТЕМНЫЙ ЛУКБУК -->
+    <div class="section-transition">
+        <svg class="to-dark" viewBox="0 0 1440 50" preserveAspectRatio="none">
+            <path d="M0,28 C360,48 1080,6 1440,26 L1440,50 L0,50 Z"></path>
+        </svg>
     </div>
 
-    <div id="page-orange" style="display: none;">
-        <div class="hero-container">
-            <section class="hero">
-                <div class="hero-content">
-                    <h1>Винтажная сказка для Вашей дочки</h1>
-                    <p>100% натуральный хлопок. Идеальная посадка и нежный цветочный принт от бренда «ЛюмиЛейс».</p>
-                    <a href="https://www.wildberries.ru/seller/250067889" target="_blank" class="btn-buy">Купить на Wildberries</a>
-                </div>
-                <div class="hero-image">
-                    <img src="8.webp" alt="Оранжевое платье ЛюмиЛейс" class="clickable-img">
-                </div>
-            </section>
+    <!-- 4. ТЕМНЫЙ ЛУКБУК -->
+    <section class="lookbook-wrap stage-block">
+        <div class="lookbook-head">
+            <div>
+                <span class="kicker" style="color: #E8DFD5;">Шаг 2 • Живые кадры</span>
+                <h2 class="section-title" id="lookbookTitle">В движении: нежно-голубое</h2>
+            </div>
+            <p>Нажмите на фото и листайте свайпом</p>
         </div>
+        <div class="lookbook-grid" id="lookbookGrid"></div>
+    </section>
 
-        <div class="container">
-            <div class="main-grid">
-                <div class="gallery">
-                    <img src="9.webp" alt="Детали оранжевого платья" class="clickable-img">
-                    <img src="10.webp" alt="Вид сзади" class="clickable-img">
-                    <img src="11.webp" alt="Вид спереди" class="clickable-img">
-                    <img src="12.webp" alt="Крупный план" class="clickable-img">
-                    <img src="13.webp" alt="В полный рост" class="clickable-img">
-                    <img src="14.webp" alt="Образ в деталях" class="clickable-img">
-                </div>
+    <!-- ВЫХОД ИЗ ТЕМНОГО БЛОКА -->
+    <div class="section-transition from-dark">
+        <svg viewBox="0 0 1440 50" preserveAspectRatio="none">
+            <path d="M0,18 C420,42 1020,8 1440,22 L1440,50 L0,50 Z"></path>
+        </svg>
+    </div>
 
-                <div class="info-panel">
-                    <div class="description-text">
-                        <p>Представляем Вашему вниманию платье хлопковое винтажное с воланом от <strong>«ЛюмиЛейс»</strong>. Классический высокий воротник-стойка с изящным бантиком и декоративные пуговки придают образу особое очарование. Пышная юбка из хлопкового сатина дарит полную свободу движений для Вашей юной модницы.</p>
-                    </div>
-
-                    <div class="specs-group">
-                        <h3>Основная информация</h3>
-                        <div class="spec-item"><span>Состав</span><span>хлопок 100%</span></div>
-                        <div class="spec-item"><span>Цвет</span><span>оранжевый; морковный</span></div>
-                        <div class="spec-item"><span>Размерный ряд</span><span>98 - 122</span></div>
-                        <div class="spec-item"><span>Фактура</span><span>сатин</span></div>
-                        <div class="spec-item"><span>Страна</span><span>Россия / СНГ</span></div>
-                    </div>
-
-                    <div class="specs-group">
-                        <h3>Дополнительные детали</h3>
-                        <div class="spec-item"><span>Застежка</span><span>молния на спинке</span></div>
-                        <div class="spec-item"><span>Особенности</span><span>воланы, рюши, рукав на резинке</span></div>
-                        <div class="spec-item"><span>Покрой</span><span>отрезное по талии</span></div>
-                        <div class="spec-item"><span>Уход</span><span>бережная стирка 30°C</span></div>
-                    </div>
-
-                    <div class="specs-group highlight-box">
-                        <h3>На модели (как на фото)</h3>
-                        <div class="spec-item"><span>Рост модели</span><span>116 см</span></div>
-                        <div class="spec-item"><span>Размер на фото</span><span>122</span></div>
-                        <div class="spec-item"><span>Параметры</span><span>59-55-64 (ОГ-ОТ-ОБ)</span></div>
-                    </div>
-
-                    <a href="https://www.wildberries.ru/seller/250067889" target="_blank" class="btn-buy" style="margin-top: 30px;">Купить на Wildberries</a>
-                </div>
+    <!-- 5. АНАТОМИЯ КОМФОРТА -->
+    <section class="section stage-block">
+        <span class="kicker">Шаг 3 • Продумано до шва</span>
+        <h2 class="section-title">Почему в нем удобно целый день</h2>
+        <div class="anatomy-grid">
+            <div class="anatomy-card">
+                <span class="anatomy-num">01</span>
+                <h3>100% хлопок-сатин</h3>
+                <p>Мягкая, гладкая, дышащая ткань. Не электризуется, не колется и подходит даже чувствительной коже.</p>
+            </div>
+            <div class="anatomy-card">
+                <span class="anatomy-num">02</span>
+                <h3>Потайная молния</h3>
+                <p>Расположена на спинке — дочку легко одеть и переодеть за пару секунд, не испортив прическу.</p>
+            </div>
+            <div class="anatomy-card">
+                <span class="anatomy-num">03</span>
+                <h3>Рукава на резинке</h3>
+                <p>Мягко фиксируются и не сдавливают ручки. Платье удобно носить и с длинным, и со слегка приподнятым рукавом.</p>
+            </div>
+            <div class="anatomy-card">
+                <span class="anatomy-num">04</span>
+                <h3>Воланы и бантик</h3>
+                <p>Высокий воротник-стойка, декоративные пуговки и пышная юбка, отрезная по талии, создают винтажный силуэт.</p>
             </div>
         </div>
+    </section>
+
+    <!-- 6. ИНТЕРАКТИВНЫЙ ПОДБОР РАЗМЕРА -->
+    <section class="section stage-block" id="sizer" style="padding-top: 16px;">
+        <div class="sizer-section">
+            <div>
+                <span class="kicker">Шаг 4 • Без страха ошибиться</span>
+                <h2 class="section-title">Подберите размер за 3 секунды</h2>
+                <p style="color: var(--ink-soft);">Сдвиньте ползунок на рост вашей дочки — подскажем, какой размер сядет лучше всего.</p>
+                
+                <div class="slider-box">
+                    <div class="slider-label">
+                        <span style="font-size: 13px; color: var(--ink-soft); font-weight: 500;">Рост ребенка</span>
+                        <span class="slider-val"><span id="heightVal">116</span> см</span>
+                    </div>
+                    <input type="range" id="heightSlider" min="94" max="126" value="116" step="1">
+                </div>
+                <p style="font-size: 12.5px; color: var(--ink-soft);">Размеры в линейке: 98, 104, 110, 116, 122.</p>
+            </div>
+
+            <div class="size-result-card">
+                <div class="size-result-badge">Рекомендуемый размер</div>
+                <div class="size-result-num" id="recSize">116</div>
+                <div class="size-scale" id="sizeScale"></div>
+                <div class="size-result-note" id="recNote">Отлично сядет на рост 112–117 см с запасом на сезон.</div>
+                <div class="model-mini">На фото: рост модели 116 см • размер 122 • параметры 59–55–64 см</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section stage-block" style="padding-top: 24px;">
+        <div style="text-align: center;">
+            <span class="kicker">Частые вопросы мам</span>
+            <h2 class="section-title">Отвечаем честно</h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q">Не сядет ли платье после стирки? <span>+</span></button>
+                <div class="faq-a"><div class="faq-a-inner">Это 100% натуральный хлопковый сатин. При бережной стирке при температуре 30°C платье сохраняет форму, цвет и мягкость.</div></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Колется ли воротник-стойка или рюши? <span>+</span></button>
+                <div class="faq-a"><div class="faq-a-inner">Нет, жесткого фатина или синтетического кружева у шеи нет — все элементы выполнены из мягкой хлопковой ткани.</div></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Можно ли примерить перед покупкой? <span>+</span></button>
+                <div class="faq-a"><div class="faq-a-inner">Да, заказ оформляется через Wildberries — можно примерить в пункте выдачи и оплатить только понравившуюся вещь.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. ФИНАЛЬНОЕ ПРЕДЛОЖЕНИЕ -->
+    <section class="stage-block" style="padding: 0 5%;">
+        <div class="final-cta">
+            <span class="kicker" id="finalKicker">Ваш выбор: Нежно-голубое</span>
+            <h2 class="section-title">Пусть это платье станет любимым</h2>
+            <div class="final-price">1 420 ₽</div>
+            <p class="final-sub">В наличии на Wildberries • Размеры 98–122 • Доставка и примерка</p>
+            <a href="https://www.wildberries.ru/seller/250067889" target="_blank" rel="noopener" class="btn-accent">Забрать на Wildberries</a>
+        </div>
+    </section>
+
+    <!-- ЛИПКАЯ НИЖНЯЯ ПАНЕЛЬ НА ТЕЛЕФОНЕ -->
+    <div class="sticky-bar">
+        <div>
+            <div class="price">1 420 ₽</div>
+            <div class="meta" id="stickyMeta">Голубое • 100% хлопок</div>
+        </div>
+        <a href="https://www.wildberries.ru/seller/250067889" target="_blank" rel="noopener" class="btn-accent">Купить на WB</a>
     </div>
 
-    <div id="lb-overlay" class="lightbox">
-        <span class="close-lb">&times;</span>
-        <div class="nav-btn prev-lb">&#10094;</div>
-        <div class="nav-btn next-lb">&#10095;</div>
-        <div class="lightbox-content">
-            <img id="lb-img" class="lightbox-img" src="" alt="">
+    <!-- СВАЙП-ЛАЙТБОКС -->
+    <div id="lbOverlay" class="lightbox">
+        <div class="lb-counter" id="lbCounter">1 / 6</div>
+        <span class="lb-close" id="lbClose">&times;</span>
+        <div class="lb-nav lb-prev" id="lbPrev">&#10094;</div>
+        <div class="lb-nav lb-next" id="lbNext">&#10095;</div>
+        <div class="lb-stage" id="lbStage">
+            <img id="lbImg" src="" alt="Просмотр фото">
         </div>
+        <div class="lb-dots" id="lbDots"></div>
     </div>
 
     <footer>
-        &copy; 2026 ЛюмиЛейс. Все права защищены.
+        &copy; 2026 ЛюмиЛейс. Бренд детской одежды. Все права защищены.
     </footer>
 
     <script>
-        let currentImages = [];
-        let currentIndex = 0;
-        let touchStartX = 0;
-        let touchEndX = 0;
+        const themes = {
+            blue: {
+                heroImg: '1.webp',
+                eyebrow: 'Винтажная коллекция • Нежно-голубой',
+                lookbookTitle: 'В движении: нежно-голубое',
+                finalKicker: 'Ваш выбор: Нежно-голубое',
+                stickyMeta: 'Голубое • 100% хлопок',
+                photos: ['4.webp', '5.webp', '2.webp', '3.webp', '6.webp', '7.webp']
+            },
+            orange: {
+                heroImg: '8.webp',
+                eyebrow: 'Винтажная коллекция • Сочный оранжевый',
+                lookbookTitle: 'В движении: сочный оранжевый',
+                finalKicker: 'Ваш выбор: Сочный оранжевый',
+                stickyMeta: 'Оранжевое • 100% хлопок',
+                photos: ['9.webp', '10.webp', '11.webp', '12.webp', '13.webp', '14.webp']
+            }
+        };
 
-        const lightbox = document.getElementById('lb-overlay');
-        const lbImg = document.getElementById('lb-img');
-        const closeBtn = document.querySelector('.close-lb');
-        const prevBtn = document.querySelector('.prev-lb');
-        const nextBtn = document.querySelector('.next-lb');
+        let currentTheme = 'blue';
+        let currentIdx = 0;
+        let themeTimer = null;
 
-        function updateClickableImages() {
-            const activePageId = document.getElementById('page-blue').style.display === 'none' ? 'page-orange' : 'page-blue';
-            currentImages = Array.from(document.querySelectorAll(`#${activePageId} .clickable-img`));
-            
-            currentImages.forEach((img, index) => {
-                img.onclick = () => openLightbox(index);
+        function setTheme(color) {
+            currentTheme = color;
+            const data = themes[color];
+            const heroImg = document.getElementById('heroImg');
+            const heroContent = document.getElementById('heroContent');
+            const grid = document.getElementById('lookbookGrid');
+
+            heroImg.classList.add('fading');
+            heroContent.classList.add('swap');
+            grid.classList.add('switching');
+            document.body.classList.toggle('orange-theme', color === 'orange');
+
+            clearTimeout(themeTimer);
+            themeTimer = setTimeout(() => {
+                heroImg.src = data.heroImg;
+                document.getElementById('heroEyebrow').textContent = data.eyebrow;
+                document.getElementById('lookbookTitle').textContent = data.lookbookTitle;
+                document.getElementById('finalKicker').textContent = data.finalKicker;
+                document.getElementById('stickyMeta').textContent = data.stickyMeta;
+
+                grid.innerHTML = data.photos.map((src, i) =>
+                    `<img src="${src}" alt="Платье ЛюмиЛейс" onclick="openLB(${i})">`
+                ).join('');
+
+                heroImg.classList.remove('fading');
+                heroContent.classList.remove('swap');
+                grid.classList.remove('switching');
+            }, 140);
+
+            document.querySelectorAll('.h-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', (color === 'blue' && i === 0) || (color === 'orange' && i === 1));
             });
+            document.getElementById('cardBlue').classList.toggle('active', color === 'blue');
+            document.getElementById('cardOrange').classList.toggle('active', color === 'orange');
+
+            try { history.replaceState(null, '', '#' + color); } catch (e) {}
         }
 
-        function switchPage(color) {
-            const bluePage = document.getElementById('page-blue');
-            const orangePage = document.getElementById('page-orange');
-            const btns = document.querySelectorAll('.switch-btn');
+        // Интерактивный подбор размера
+        const slider = document.getElementById('heightSlider');
+        const heightVal = document.getElementById('heightVal');
+        const recSize = document.getElementById('recSize');
+        const recNote = document.getElementById('recNote');
+        const sizeScaleEl = document.getElementById('sizeScale');
+        const sizesList = ['98', '104', '110', '116', '122'];
 
-            if (color === 'orange') {
-                bluePage.style.display = 'none';
-                orangePage.style.display = 'block';
-                document.body.classList.add('orange-theme');
-                btns[1].classList.add('active');
-                btns[0].classList.remove('active');
+        function renderSizeScale(activeSize) {
+            if (!sizeScaleEl) return;
+            sizeScaleEl.innerHTML = sizesList
+                .map(sz => `<span class="size-pill ${sz === activeSize ? 'active' : ''}">${sz}</span>`)
+                .join('');
+        }
+
+        function updateSize(h) {
+            heightVal.textContent = h;
+            let s = '98';
+            let note = 'Подойдет на текущий рост с комфортной посадкой.';
+
+            if (h <= 99) {
+                s = '98';
+                note = 'Точное попадание в размер на текущий рост.';
+            } else if (h <= 105) {
+                s = '104';
+                note = 'Комфортная посадка и небольшой запас на пару месяцев.';
+            } else if (h <= 111) {
+                s = '110';
+                note = 'Аккуратная посадка по росту без лишней длины.';
+            } else if (h <= 117) {
+                s = '116';
+                note = 'Отлично сядет на рост 112–117 см с запасом на сезон.';
             } else {
-                bluePage.style.display = 'block';
-                orangePage.style.display = 'none';
-                document.body.classList.remove('orange-theme');
-                btns[0].classList.add('active');
-                btns[1].classList.remove('active');
+                s = '122';
+                note = 'Как на модели на фото: свободная посадка (на модели рост 116 см, размер 122).';
             }
-            window.scrollTo({top: 0, behavior: 'smooth'});
-            updateClickableImages();
+
+            if (recSize.textContent !== s) {
+                recSize.style.transform = 'scale(1.06)';
+                setTimeout(() => { recSize.style.transform = 'scale(1)'; }, 150);
+            }
+            recSize.textContent = s;
+            recNote.textContent = note;
+            renderSizeScale(s);
+        }
+        slider.addEventListener('input', e => updateSize(parseInt(e.target.value, 10)));
+        updateSize(parseInt(slider.value, 10));
+
+        // FAQ аккордеон
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const answer = item.querySelector('.faq-a');
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(el => {
+                    el.classList.remove('open');
+                    el.querySelector('.faq-a').style.maxHeight = null;
+                });
+                if (!isOpen) {
+                    item.classList.add('open');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+
+        // Плавный скролл через requestAnimationFrame
+        const header = document.getElementById('siteHeader');
+        const progressBar = document.getElementById('progressBar');
+        const heroBg = document.getElementById('heroImg');
+        let scrollTicking = false;
+
+        function onScrollFrame() {
+            const y = window.scrollY;
+            header.classList.toggle('scrolled', y > 50);
+            const h = document.documentElement;
+            const denom = Math.max(1, h.scrollHeight - h.clientHeight);
+            const ratio = Math.min(1, Math.max(0, y / denom));
+            progressBar.style.transform = `scaleX(${ratio})`;
+
+            if (y < window.innerHeight * 1.15) {
+                heroBg.style.setProperty('--parallax-y', `${(y * 0.1).toFixed(1)}px`);
+            }
+            scrollTicking = false;
         }
 
-        function openLightbox(index) {
-            currentIndex = index;
-            lbImg.src = currentImages[currentIndex].src;
-            lightbox.style.display = 'flex';
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                requestAnimationFrame(onScrollFrame);
+                scrollTicking = true;
+            }
+        }, { passive: true });
+        onScrollFrame();
+
+        // Плавное появление при входе и мягкий возврат при уходе вверх
+        const stageObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                const el = entry.target;
+                if (entry.isIntersecting) {
+                    el.classList.remove('exit-up');
+                    el.classList.add('active-in');
+                } else {
+                    el.classList.remove('active-in');
+                    if (entry.boundingClientRect.top < 0) {
+                        el.classList.add('exit-up');
+                    } else {
+                        el.classList.remove('exit-up');
+                    }
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.stage-block').forEach(el => stageObserver.observe(el));
+
+        // Плавный свайп-лайтбокс
+        const lbOverlay = document.getElementById('lbOverlay');
+        const lbStage = document.getElementById('lbStage');
+        const lbImg = document.getElementById('lbImg');
+        const lbCounter = document.getElementById('lbCounter');
+        const lbDots = document.getElementById('lbDots');
+
+        let dragStartX = 0;
+        let dragDeltaX = 0;
+        let isDragging = false;
+        let isAnimating = false;
+
+        function renderDots() {
+            const total = themes[currentTheme].photos.length;
+            lbDots.innerHTML = Array.from({ length: total }, (_, i) =>
+                `<span class="lb-dot ${i === currentIdx ? 'active' : ''}"></span>`
+            ).join('');
+            lbCounter.textContent = `${currentIdx + 1} / ${total}`;
+        }
+
+        window.openLB = function(idx) {
+            currentIdx = idx;
+            lbImg.style.transition = 'none';
+            lbImg.style.transform = 'translate3d(0, 0, 0) scale(0.97)';
+            lbImg.style.opacity = '0.25';
+            lbImg.src = themes[currentTheme].photos[currentIdx];
+            renderDots();
+            lbOverlay.style.display = 'flex';
             document.body.style.overflow = 'hidden';
-        }
 
-        function closeLightbox() {
-            lightbox.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-
-        function showNext() {
-            lbImg.style.transform = 'translateX(50px)';
-            lbImg.style.opacity = '0';
-            setTimeout(() => {
-                currentIndex = (currentIndex + 1) % currentImages.length;
-                lbImg.src = currentImages[currentIndex].src;
-                lbImg.style.transform = 'translateX(0)';
+            requestAnimationFrame(() => {
+                lbImg.style.transition = 'transform 0.28s var(--ease-out), opacity 0.22s ease';
+                lbImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
                 lbImg.style.opacity = '1';
-            }, 150);
+            });
+        };
+
+        function closeLB() {
+            lbOverlay.style.display = 'none';
+            document.body.style.overflow = '';
         }
 
-        function showPrev() {
-            lbImg.style.transform = 'translateX(-50px)';
+        function animateToSlide(dir) {
+            if (isAnimating) return;
+            isAnimating = true;
+            const exitX = dir > 0 ? -window.innerWidth * 0.72 : window.innerWidth * 0.72;
+            const enterX = dir > 0 ? window.innerWidth * 0.5 : -window.innerWidth * 0.5;
+
+            lbImg.style.transition = 'transform 0.2s var(--ease-out), opacity 0.18s ease';
+            lbImg.style.transform = `translate3d(${exitX}px, 0, 0) rotate(${dir * -4}deg)`;
             lbImg.style.opacity = '0';
+
             setTimeout(() => {
-                currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
-                lbImg.src = currentImages[currentIndex].src;
-                lbImg.style.transform = 'translateX(0)';
-                lbImg.style.opacity = '1';
-            }, 150);
+                const arr = themes[currentTheme].photos;
+                currentIdx = (currentIdx + dir + arr.length) % arr.length;
+                lbImg.src = arr[currentIdx];
+                renderDots();
+
+                lbImg.style.transition = 'none';
+                lbImg.style.transform = `translate3d(${enterX}px, 0, 0) rotate(${dir * 4}deg)`;
+                lbImg.style.opacity = '0';
+
+                requestAnimationFrame(() => {
+                    lbImg.style.transition = 'transform 0.28s var(--ease-out), opacity 0.22s ease';
+                    lbImg.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+                    lbImg.style.opacity = '1';
+                    setTimeout(() => { isAnimating = false; }, 280);
+                });
+            }, 180);
         }
 
-        closeBtn.addEventListener('click', closeLightbox);
-        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
-        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
-        lightbox.addEventListener('click', closeLightbox);
-        lbImg.addEventListener('click', (e) => e.stopPropagation());
+        document.getElementById('lbClose').onclick = closeLB;
+        document.getElementById('lbPrev').onclick = e => { e.stopPropagation(); animateToSlide(-1); };
+        document.getElementById('lbNext').onclick = e => { e.stopPropagation(); animateToSlide(1); };
+        lbOverlay.onclick = closeLB;
+        lbImg.onclick = e => e.stopPropagation();
 
-        lightbox.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, false);
-        lightbox.addEventListener('touchend', e => {
-            touchEndX = e.changedTouches[0].screenX;
-            if (touchEndX < touchStartX - 50) showNext();
-            if (touchEndX > touchStartX + 50) showPrev();
-        }, false);
+        lbStage.addEventListener('touchstart', e => {
+            if (isAnimating) return;
+            dragStartX = e.touches[0].clientX;
+            dragDeltaX = 0;
+            isDragging = true;
+            lbImg.style.transition = 'none';
+        }, { passive: true });
 
-        document.addEventListener('keydown', (e) => {
-            if (lightbox.style.display === 'flex') {
-                if (e.key === 'ArrowRight') showNext();
-                if (e.key === 'ArrowLeft') showPrev();
-                if (e.key === 'Escape') closeLightbox();
+        lbStage.addEventListener('touchmove', e => {
+            if (!isDragging || isAnimating) return;
+            dragDeltaX = e.touches[0].clientX - dragStartX;
+            const rotate = (dragDeltaX / window.innerWidth) * 10;
+            const opacity = Math.max(0.55, 1 - Math.abs(dragDeltaX) / (window.innerWidth * 1.25));
+            lbImg.style.transform = `translate3d(${dragDeltaX}px, 0, 0) rotate(${rotate}deg)`;
+            lbImg.style.opacity = opacity;
+        }, { passive: true });
+
+        lbStage.addEventListener('touchend', () => {
+            if (!isDragging || isAnimating) return;
+            isDragging = false;
+            const threshold = Math.min(72, window.innerWidth * 0.17);
+
+            if (dragDeltaX < -threshold) {
+                animateToSlide(1);
+            } else if (dragDeltaX > threshold) {
+                animateToSlide(-1);
+            } else {
+                lbImg.style.transition = 'transform 0.26s var(--ease-out), opacity 0.2s ease';
+                lbImg.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+                lbImg.style.opacity = '1';
             }
-        });
+        }, { passive: true });
 
-        // Автоматическое переключение при загрузке по прямой ссылке с #
-        window.addEventListener('DOMContentLoaded', () => {
-            const hash = window.location.hash;
-            if (hash === '#orange') {
-               switchPage('orange');
-            } else if (hash === '#blue') {
-               switchPage('blue');
-            }
-        });
-
-        // Инициализация
-        updateClickableImages();
+        setTheme(window.location.hash === '#orange' ? 'orange' : 'blue');
     </script>
 
     <!-- Yandex.Metrika counter -->
@@ -537,12 +1322,9 @@
             for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
       })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109105687', 'ym');
-
       ym(109105687, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-    
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/109105687" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
-
 </body>
 </html>
