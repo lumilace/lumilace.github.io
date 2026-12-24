@@ -4,7 +4,17 @@
     <meta name="yandex-verification" content="1652a894b25b6166" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ЛюмиЛейс — Винтажное платье из хлопка</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>ЛюмиЛейс — винтажные хлопковые платья для девочек</title>
+    <meta name="description" content="Винтажные хлопковые платья для девочек от ЛюмиЛейс: нежные модели с воланами, воротником-стойкой и пышной юбкой. Размеры 98–122. Посмотреть на Wildberries.">
+    <link rel="canonical" href="https://lumilace.github.io/">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ЛюмиЛейс — винтажные хлопковые платья для девочек">
+    <meta property="og:description" content="Нарядные хлопковые платья для девочек с винтажным характером. Размеры 98–122.">
+    <meta property="og:url" content="https://lumilace.github.io/">
+    <meta property="og:image" content="https://lumilace.github.io/1.webp">
+    <meta name="twitter:card" content="summary_large_image">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
     
     <style>
@@ -50,6 +60,7 @@
         }
 
         .switch-btn {
+            display: inline-block;
             padding: 10px 25px;
             border-radius: 25px;
             background: transparent;
@@ -57,6 +68,7 @@
             font-weight: 600;
             transition: all 0.3s ease;
             font-family: 'Inter', sans-serif;
+            text-decoration: none;
         }
 
         /* Стили для синей кнопки (всегда голубая) */
@@ -78,6 +90,7 @@
             background: #ff8c42;
             color: white;
         }
+
 
         /* HERO SECTION */
         .hero-container {
@@ -122,10 +135,11 @@
 
         .hero-image img {
             width: 100%;
+            height: auto;
             max-width: 450px;
             border-radius: 30px;
             box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-            object-fit: cover;
+            object-fit: contain;
             cursor: pointer;
         }
 
@@ -137,12 +151,12 @@
         .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
         .gallery img { 
             width: 100%; 
+            height: auto;
             border-radius: 20px; 
             box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
             transition: transform 0.3s ease, box-shadow 0.3s ease; 
             cursor: pointer;
-            aspect-ratio: 3/4;
-            object-fit: cover;
+            object-fit: contain;
         }
         .gallery img:hover { 
             transform: translateY(-5px); 
@@ -243,6 +257,7 @@
             cursor: pointer; z-index: 1010;
         }
         .nav-btn {
+            display: none;
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
@@ -273,27 +288,30 @@
         @media (max-width: 576px) {
             .hero h1 { font-size: 30px; }
             .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .nav-btn { display: none; }
+            .page-switcher { padding: 6px; gap: 6px; max-width: calc(100vw - 20px); }
+            .switch-btn { padding: 7px 12px; font-size: 13px; white-space: nowrap; }
+            .nav-btn { font-size: 38px; padding: 12px; }
         }
     </style>
 </head>
 <body>
 
     <nav class="page-switcher">
-        <button class="switch-btn active" onclick="switchPage('blue')">Нежно-голубое</button>
-        <button class="switch-btn" onclick="switchPage('orange')">Сочное оранжевое</button>
+        <a class="switch-btn active" href="blue-dress/" onclick="switchPage('blue'); return false;">Нежно-голубое</a>
+        <a class="switch-btn" href="orange-dress/" onclick="switchPage('orange'); return false;">Сочное оранжевое</a>
     </nav>
+
 
     <div id="page-blue">
         <div class="hero-container">
             <section class="hero">
                 <div class="hero-content">
-                    <h1>Винтажная сказка для Вашей дочки</h1>
-                    <p>100% натуральный хлопок. Идеальная посадка и нежный цветочный принт от бренда «ЛюмиЛейс».</p>
-                    <a href="https://www.wildberries.ru/seller/250067889" target="_blank" class="btn-buy">Купить на Wildberries</a>
+                    <h1>Винтажное хлопковое платье для девочки</h1>
+                    <p>Нарядное платье из 100% хлопка с воланами и нежным цветочным принтом — для праздника, фотосессии и особенных дней.</p>
+                    <a href="https://www.wildberries.ru/catalog/631671340/detail.aspx" target="_blank" rel="noopener" class="btn-buy">Посмотреть цену и наличие на Wildberries</a>
                 </div>
                 <div class="hero-image">
-                    <img src="1.webp" alt="Платье ЛюмиЛейс на девочке" class="clickable-img">
+                    <img src="1.webp" alt="Платье ЛюмиЛейс на девочке" class="clickable-img" width="900" height="1200">
                 </div>
             </section>
         </div>
@@ -301,17 +319,17 @@
         <div class="container">
             <div class="main-grid">
                 <div class="gallery">
-                    <img src="4.webp" alt="Детали платья" class="clickable-img">
-                    <img src="5.webp" alt="Спинка платья" class="clickable-img">
-                    <img src="2.webp" alt="Вид спереди" class="clickable-img">
-                    <img src="3.webp" alt="Вид сбоку" class="clickable-img">
-                    <img src="6.webp" alt="Платье в движении" class="clickable-img">
-                    <img src="7.webp" alt="Общий образ" class="clickable-img">
+                    <img src="4.webp" alt="Детали платья" class="clickable-img" width="900" height="1200">
+                    <img src="5.webp" alt="Спинка платья" class="clickable-img" width="900" height="1200">
+                    <img src="2.webp" alt="Вид спереди" class="clickable-img" width="900" height="1200">
+                    <img src="3.webp" alt="Вид сбоку" class="clickable-img" width="900" height="1200">
+                    <img src="6.webp" alt="Платье в движении" class="clickable-img" width="900" height="1200">
+                    <img src="7.webp" alt="Общий образ" class="clickable-img" width="900" height="1200">
                 </div>
 
                 <div class="info-panel">
                     <div class="description-text">
-                        <p>Представляем Вашему вниманию платье хлопковое винтажное с воланом от <strong>«ЛюмиЛейс»</strong>. Классический высокий воротник-стойка с изящным бантиком и декоративные пуговки придают образу особое очарование. Пышная юбка из хлопкового сатина дарит полную свободу движений для Вашей юной модницы.</p>
+                        <p>Винтажное хлопковое платье для девочки от <strong>«ЛюмиЛейс»</strong> создано для праздников, утренников, фотосессий и летних прогулок. Высокий воротник-стойка, изящный бантик, декоративные пуговки и пышная юбка из хлопкового сатина создают нарядный образ, а натуральная ткань дарит комфорт и свободу движений.</p>
                     </div>
 
                     <div class="specs-group">
@@ -338,7 +356,7 @@
                         <div class="spec-item"><span>Параметры</span><span>59-55-64 (ОГ-ОТ-ОБ)</span></div>
                     </div>
 
-                    <a href="https://www.wildberries.ru/seller/250067889" target="_blank" class="btn-buy" style="margin-top: 30px;">Купить на Wildberries</a>
+                    <a href="https://www.wildberries.ru/catalog/631671340/detail.aspx" target="_blank" rel="noopener" class="btn-buy" style="margin-top: 30px;">Посмотреть цену и наличие на Wildberries</a>
                 </div>
             </div>
         </div>
@@ -348,12 +366,12 @@
         <div class="hero-container">
             <section class="hero">
                 <div class="hero-content">
-                    <h1>Винтажная сказка для Вашей дочки</h1>
-                    <p>100% натуральный хлопок. Идеальная посадка и нежный цветочный принт от бренда «ЛюмиЛейс».</p>
-                    <a href="https://www.wildberries.ru/seller/250067889" target="_blank" class="btn-buy">Купить на Wildberries</a>
+                    <h1>Оранжевое хлопковое платье для девочки</h1>
+                    <p>Яркая винтажная модель из 100% хлопка с пышной юбкой — для праздника, фотосессии и летнего образа.</p>
+                    <a href="https://www.wildberries.ru/catalog/663167374/detail.aspx" target="_blank" rel="noopener" class="btn-buy">Посмотреть цену и наличие на Wildberries</a>
                 </div>
                 <div class="hero-image">
-                    <img src="8.webp" alt="Оранжевое платье ЛюмиЛейс" class="clickable-img">
+                    <img src="8.webp" alt="Оранжевое платье ЛюмиЛейс" class="clickable-img" width="900" height="1200">
                 </div>
             </section>
         </div>
@@ -361,17 +379,17 @@
         <div class="container">
             <div class="main-grid">
                 <div class="gallery">
-                    <img src="9.webp" alt="Детали оранжевого платья" class="clickable-img">
-                    <img src="10.webp" alt="Вид сзади" class="clickable-img">
-                    <img src="11.webp" alt="Вид спереди" class="clickable-img">
-                    <img src="12.webp" alt="Крупный план" class="clickable-img">
-                    <img src="13.webp" alt="В полный рост" class="clickable-img">
-                    <img src="14.webp" alt="Образ в деталях" class="clickable-img">
+                    <img src="9.webp" alt="Детали оранжевого платья" class="clickable-img" width="900" height="1200">
+                    <img src="10.webp" alt="Вид сзади" class="clickable-img" width="900" height="1200">
+                    <img src="11.webp" alt="Вид спереди" class="clickable-img" width="900" height="1200">
+                    <img src="12.webp" alt="Крупный план" class="clickable-img" width="900" height="1200">
+                    <img src="13.webp" alt="В полный рост" class="clickable-img" width="900" height="1200">
+                    <img src="14.webp" alt="Образ в деталях" class="clickable-img" width="900" height="1200">
                 </div>
 
                 <div class="info-panel">
                     <div class="description-text">
-                        <p>Представляем Вашему вниманию платье хлопковое винтажное с воланом от <strong>«ЛюмиЛейс»</strong>. Классический высокий воротник-стойка с изящным бантиком и декоративные пуговки придают образу особое очарование. Пышная юбка из хлопкового сатина дарит полную свободу движений для Вашей юной модницы.</p>
+                        <p>Оранжевое винтажное платье для девочки от <strong>«ЛюмиЛейс»</strong> сочетает выразительный цвет и комфорт натурального хлопка. Воланы, рюши, бантик и пышная юбка помогают создать запоминающийся наряд для праздника или фотосессии.</p>
                     </div>
 
                     <div class="specs-group">
@@ -398,7 +416,7 @@
                         <div class="spec-item"><span>Параметры</span><span>59-55-64 (ОГ-ОТ-ОБ)</span></div>
                     </div>
 
-                    <a href="https://www.wildberries.ru/seller/250067889" target="_blank" class="btn-buy" style="margin-top: 30px;">Купить на Wildberries</a>
+                    <a href="https://www.wildberries.ru/catalog/663167374/detail.aspx" target="_blank" rel="noopener" class="btn-buy" style="margin-top: 30px;">Посмотреть цену и наличие на Wildberries</a>
                 </div>
             </div>
         </div>
@@ -416,6 +434,9 @@
     <footer>
         &copy; 2026 ЛюмиЛейс. Все права защищены.
     </footer>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ЛюмиЛейс","url":"https://lumilace.github.io/","logo":"https://lumilace.github.io/favicon.svg"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ЛюмиЛейс","url":"https://lumilace.github.io/"}</script>
 
     <script>
         let currentImages = [];
